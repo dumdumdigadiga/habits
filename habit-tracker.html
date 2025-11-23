@@ -80,14 +80,19 @@
 
         /* Add Habit Form */
         .add-habit-form {
-            display: flex;
-            gap: 12px;
             margin-bottom: 20px;
+        }
+
+        .habit-input-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            align-items: stretch;
         }
 
         .habit-input {
             flex: 1;
-            padding: 14px 18px;
+            padding: 12px 14px;
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 12px;
@@ -108,14 +113,23 @@
             color: #64748b;
         }
 
+        .emoji-btn-container {
+            position: relative;
+        }
+
         .emoji-btn {
-            padding: 14px 18px;
+            padding: 12px;
+            width: 48px;
+            height: 48px;
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 12px;
             font-size: 20px;
             cursor: pointer;
             transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .emoji-btn:hover {
@@ -124,7 +138,8 @@
         }
 
         .add-btn {
-            padding: 14px 28px;
+            width: 100%;
+            padding: 14px 20px;
             background: linear-gradient(135deg, #10b981, #059669);
             border: none;
             border-radius: 12px;
@@ -500,17 +515,19 @@
         <div class="card">
             <div class="card-title">➕ Add New Habit</div>
             <div class="add-habit-form">
-                <div style="position: relative;">
-                    <button class="emoji-btn" id="emojiBtn" onclick="toggleEmojiPicker()">😊</button>
-                    <div class="emoji-picker" id="emojiPicker"></div>
+                <div class="habit-input-row">
+                    <div class="emoji-btn-container">
+                        <button class="emoji-btn" id="emojiBtn" onclick="toggleEmojiPicker()">😊</button>
+                        <div class="emoji-picker" id="emojiPicker"></div>
+                    </div>
+                    <input 
+                        type="text" 
+                        class="habit-input" 
+                        id="habitInput" 
+                        placeholder="Enter habit name..."
+                        maxlength="50"
+                    >
                 </div>
-                <input 
-                    type="text" 
-                    class="habit-input" 
-                    id="habitInput" 
-                    placeholder="Enter habit name (e.g., Morning Exercise, Read 30 mins)"
-                    maxlength="50"
-                >
                 <button class="add-btn" onclick="addHabit()">Add Habit</button>
             </div>
         </div>
